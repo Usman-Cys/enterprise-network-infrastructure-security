@@ -1,0 +1,13 @@
+# Office / Excel lock files
+~$*.xlsx
+*.tmp
+
+# OS artifacts
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Python / scratch
+__pycache__/
+*.pyc
+.venv/

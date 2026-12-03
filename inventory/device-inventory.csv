@@ -1,0 +1,24 @@
+Device ID,Hostname,Device Type,Model,Location,Role,Management IP,Interfaces,Status
+ENT-HQ-RTR-01,HQ-R1,Router,Cisco 2911,Islamabad (HQ),WAN Edge & Firewall Boundary Router,,"Gi0/0 (Core/LAN), Gi0/1-0/2 + Serial/HWIC (WAN/ISP)",Placed - Phase 1
+ENT-HQ-COR-01,HQ-CORE1,Multilayer Switch,Cisco 3560-24PS,Islamabad (HQ),Core Switch 1 (Primary L3 / FHRP Active),,"Gi0/1-0/2, Fa0/1-0/24",Placed - Phase 1
+ENT-HQ-COR-02,HQ-CORE2,Multilayer Switch,Cisco 3560-24PS,Islamabad (HQ),Core Switch 2 (Redundant L3 / FHRP Standby),,"Gi0/1-0/2, Fa0/1-0/24",Placed - Phase 1
+ENT-HQ-ACC-01,HQ-ACCESS1,Access Switch,Cisco 2960-24TT,Islamabad (HQ),Employee Campus Access Switch,,"Gi0/1-0/2, Fa0/1-0/24",Placed - Phase 1
+ENT-HQ-ACC-02,HQ-SERVER-SW,Access Switch,Cisco 2960-24TT,Islamabad (HQ),Data Centre Server Access Switch,,"Gi0/1-0/2, Fa0/1-0/24",Placed - Phase 1
+ENT-HQ-SRV-01,HQ-SRV1,Server,Server-PT,Islamabad (HQ),Central App / DNS / DHCP Server,,FastEthernet0,Placed - Phase 1
+ENT-HQ-PC-01,HQ-PC1,Workstation,PC-PT,Islamabad (HQ),Representative Employee Endpoint (HR/VLAN 20),,FastEthernet0,Placed - Phase 1
+ENT-HQ-PC-02,HQ-PC2,Workstation,PC-PT,Islamabad (HQ),Representative Employee Endpoint (Finance/VLAN 30),,FastEthernet0,Placed - Phase 1
+ENT-HQ-PC-03,HQ-PC3,Workstation,PC-PT,Islamabad (HQ),Representative Admin Endpoint (IT/VLAN 40),,FastEthernet0,Placed - Phase 1
+ENT-DR-RTR-01,DR-R1,Router,Cisco 2911,Lahore (DR),DR WAN Gateway Router,,"Gi0/0 (LAN), Gi0/1 / WAN (to HQ-R1)",Placed - Phase 1
+ENT-DR-SW-01,DR-SW1,Access Switch,Cisco 2960-24TT,Lahore (DR),DR Data Centre Access Switch,,"Gi0/1-0/2, Fa0/1-0/24",Placed - Phase 1
+ENT-DR-SRV-01,DR-SRV1,Server,Server-PT,Lahore (DR),Disaster Recovery App / DB Server,,FastEthernet0,Placed - Phase 1
+ENT-KHI-RTR-01,KHI-R1,Router,Cisco 2911,Karachi,Karachi Branch WAN Router,,"Gi0/0 (LAN), Gi0/1 / WAN (to HQ-R1)",Placed - Phase 1
+ENT-KHI-SW-01,KHI-SW1,Access Switch,Cisco 2960-24TT,Karachi,Karachi Branch Access Switch,,"Gi0/1-0/2, Fa0/1-0/24",Placed - Phase 1
+ENT-KHI-PC-01,KHI-PC1,Workstation,PC-PT,Karachi,Karachi Branch Representative PC,,FastEthernet0,Placed - Phase 1
+ENT-PEW-RTR-01,PEW-R1,Router,Cisco 2911,Peshawar,Peshawar Branch WAN Router,,"Gi0/0 (LAN), Gi0/1 / WAN (to HQ-R1)",Placed - Phase 1
+ENT-PEW-SW-01,PEW-SW1,Access Switch,Cisco 2960-24TT,Peshawar,Peshawar Branch Access Switch,,"Gi0/1-0/2, Fa0/1-0/24",Placed - Phase 1
+ENT-PEW-PC-01,PEW-PC1,Workstation,PC-PT,Peshawar,Peshawar Branch Representative PC,,FastEthernet0,Placed - Phase 1
+ENT-RWP-RTR-01,RWP-R1,Router,Cisco 2911,Rawalpindi,Rawalpindi Branch WAN Router,,"Gi0/0 (LAN), Gi0/1 / WAN (to HQ-R1)",Placed - Phase 1
+ENT-RWP-SW-01,RWP-SW1,Access Switch,Cisco 2960-24TT,Rawalpindi,Rawalpindi Branch Access Switch,,"Gi0/1-0/2, Fa0/1-0/24",Placed - Phase 1
+ENT-RWP-PC-01,RWP-PC1,Workstation,PC-PT,Rawalpindi,Rawalpindi Branch Representative PC,,FastEthernet0,Placed - Phase 1
+ENT-ISP-RTR-01,ISP-1,ISP Router,Cisco 2911,External / ISP,Primary Simulated ISP (eBGP Primary),,"Gi0/0 (to HQ-R1), Lo0",Planned - Phase 6
+ENT-ISP-RTR-02,ISP-2,ISP Router,Cisco 2911,External / ISP,Backup Simulated ISP (eBGP Backup),,"Gi0/0 (to HQ-R1), Lo0",Planned - Phase 6

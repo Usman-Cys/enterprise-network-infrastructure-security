@@ -1,0 +1,5 @@
+* text=auto
+*.xlsx binary
+*.pkt binary
+*.pcapng binary
+*.png binary

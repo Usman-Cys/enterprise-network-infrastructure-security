@@ -1,0 +1,257 @@
+
+<mxfile host="app.diagrams.net" modified="2026-12-04T00:15:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="enterprise-logical-topology" name="Enterprise Logical Topology">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title_banner" value="Enterprise Multi-Site Logical Network Topology (10.40.0.0/16)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1F4E78;strokeColor=#0F2C47;fontColor=#FFFFFF;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1520" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- Legend Box (Top Left) -->
+        <mxCell id="legend_box" value="Diagram Color Conventions" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="75" width="340" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_wan" value="Blue: WAN &amp; ISP Transit Links (172.20.0.0/30 - .20/30)" style="text;strokeColor=#1976D2;fillColor=#E3F2FD;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0D47A1;fontStyle=1;" vertex="1" parent="legend_box">
+          <mxGeometry y="26" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_lan" value="Green: LAN / Core / Access / VLAN Segments" style="text;strokeColor=#2E7D32;fillColor=#E8F5E9;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#1B5E20;fontStyle=1;" vertex="1" parent="legend_box">
+          <mxGeometry y="50" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_sec" value="Red (Dashed): Security Boundaries &amp; Guest/VLAN Isolation" style="text;strokeColor=#C62828;fillColor=#FFEBEE;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#B71C1C;fontStyle=1;" vertex="1" parent="legend_box">
+          <mxGeometry y="74" width="340" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_mgmt" value="Grey: Management Plane (VLAN 80 &amp; Loopbacks 10.40.240.0/24)" style="text;strokeColor=#616161;fillColor=#F5F5F5;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#212121;fontStyle=1;" vertex="1" parent="legend_box">
+          <mxGeometry y="99" width="340" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- Infrastructure & Loopbacks Box (Top Right) -->
+        <mxCell id="infra_box" value="Routing, Redundancy &amp; Loopback Plan" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=26;fillColor=#F5F5F5;strokeColor=#616161;fontColor=#212121;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="75" width="340" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="infra_txt" value="• Enterprise Supernet: 10.40.0.0/16 (/20 per site)&#xa;• Loopback Pool: 10.40.240.0/24 (OSPF/BGP IDs)&#xa;• Gateway Convention: .1 VIP | .2 Core1 | .3 Core2&#xa;• Internal Routing: OSPF | External (Ph6): Dual-ISP eBGP" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#212121;" vertex="1" parent="infra_box">
+          <mxGeometry x="6" y="30" width="328" height="88" as="geometry" />
+        </mxCell>
+
+        <!-- Internet / ISP Cloud -->
+        <mxCell id="isp_cloud" value="Internet / External ISP Connectivity&#xa;ISP-1 (Primary - 172.20.0.16/30 | Doc: 198.51.100.0/30)&#xa;ISP-2 (Backup - 172.20.0.20/30 | Doc: 203.0.113.0/30)&#xa;[Phase 6 Dual-ISP eBGP]" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1976D2;strokeWidth=2;fontColor=#0D47A1;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="565" y="70" width="450" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- ISLAMABAD HEADQUARTERS CONTAINER -->
+        <mxCell id="hq_container" value="ISLAMABAD — HEADQUARTERS (10.40.0.0/20)" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#F8FAFC;strokeColor=#1E293B;strokeWidth=2;fontSize=14;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="420" y="210" width="740" height="580" as="geometry" />
+        </mxCell>
+
+        <!-- Security Boundary around HQ Edge -->
+        <mxCell id="hq_sec_zone" value="Security Boundary (Edge Firewall / ACL &amp; NAT Zone)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;strokeColor=#C62828;strokeWidth=2;fillColor=#FFEBEE;fillOpacity=35;fontColor=#B71C1C;fontSize=11;fontStyle=1;verticalAlign=top;align=right;spacingRight=10;spacingTop=4;" vertex="1" parent="hq_container">
+          <mxGeometry x="150" y="40" width="440" height="92" as="geometry" />
+        </mxCell>
+
+        <!-- HQ-R1 -->
+        <mxCell id="hq_r1" value="HQ-R1 (Cisco 2911)&#xa;WAN Edge &amp; Firewall Boundary&#xa;Lo0: 10.40.240.1/32" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1976D2;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="hq_container">
+          <mxGeometry x="255" y="62" width="230" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- HQ-CORE1 & HQ-CORE2 -->
+        <mxCell id="hq_core1" value="HQ-CORE1 (Cisco 3560)&#xa;Core L3 Switch | Active (.2)&#xa;Lo0: 10.40.240.2/32" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#2E7D32;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#14532D;" vertex="1" parent="hq_container">
+          <mxGeometry x="115" y="165" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hq_core2" value="HQ-CORE2 (Cisco 3560)&#xa;Core L3 Switch | Standby (.3)&#xa;Lo0: 10.40.240.3/32" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#2E7D32;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#14532D;" vertex="1" parent="hq_container">
+          <mxGeometry x="415" y="165" width="210" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- HQ Access Switches -->
+        <mxCell id="hq_acc1" value="HQ-ACCESS1 (Cisco 2960)&#xa;Employee Campus Access Switch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#1B5E20;" vertex="1" parent="hq_container">
+          <mxGeometry x="90" y="280" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="hq_srv_sw" value="HQ-SERVER-SW (Cisco 2960)&#xa;HQ Data Centre Server Switch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#1B5E20;" vertex="1" parent="hq_container">
+          <mxGeometry x="440" y="280" width="230" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- HQ Server -->
+        <mxCell id="hq_srv1" value="HQ-SRV1 (Server-PT)&#xa;App / DNS / DHCP Server&#xa;VLAN 50: 10.40.4.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#1B5E20;" vertex="1" parent="hq_container">
+          <mxGeometry x="460" y="385" width="190" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- HQ VLAN Segments -->
+        <mxCell id="hq_v10" value="VLAN 10: Mgmt&#xa;10.40.0.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=10;fontStyle=1;fontColor=#1B5E20;" vertex="1" parent="hq_container">
+          <mxGeometry x="25" y="385" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="hq_v20" value="VLAN 20: HR&#xa;10.40.1.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=10;fontStyle=1;fontColor=#1B5E20;" vertex="1" parent="hq_container">
+          <mxGeometry x="155" y="385" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="hq_v30" value="VLAN 30: Finance&#xa;10.40.2.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=10;fontStyle=1;fontColor=#1B5E20;" vertex="1" parent="hq_container">
+          <mxGeometry x="285" y="385" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="hq_v40" value="VLAN 40: IT&#xa;10.40.3.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=10;fontStyle=1;fontColor=#1B5E20;" vertex="1" parent="hq_container">
+          <mxGeometry x="25" y="455" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="hq_v60_70" value="VLAN 60 Voice (.5.0)&#xa;VLAN 70 Guest (.6.0)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=4 3;fillColor=#FFEBEE;strokeColor=#C62828;strokeWidth=1.5;fontSize=10;fontStyle=1;fontColor=#B71C1C;" vertex="1" parent="hq_container">
+          <mxGeometry x="155" y="455" width="125" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="hq_v80" value="VLAN 80: NetMgmt&#xa;10.40.7.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#616161;strokeWidth=1.5;fontSize=10;fontStyle=1;fontColor=#212121;" vertex="1" parent="hq_container">
+          <mxGeometry x="290" y="455" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="hq_sec_note" value="ACL Policy: HR &lt;-X-&gt; Finance | Guest -&gt; Internet Only | VLAN 80 &lt;- IT Admin Only | VLAN 999 Native Unused" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#FFEBEE;strokeColor=#C62828;fontSize=10;fontStyle=1;fontColor=#B71C1C;" vertex="1" parent="hq_container">
+          <mxGeometry x="25" y="522" width="685" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- HQ Internal LAN Edges -->
+        <mxCell id="e_r1_c1" value="Trunk / L3" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=2;fontSize=10;fontColor=#1B5E20;" edge="1" parent="hq_container" source="hq_r1" target="hq_core1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r1_c2" value="Trunk / L3" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=2;fontSize=10;fontColor=#1B5E20;" edge="1" parent="hq_container" source="hq_r1" target="hq_core2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1_c2" value="LACP ISL" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=3;fontSize=10;fontStyle=1;fontColor=#1B5E20;" edge="1" parent="hq_container" source="hq_core1" target="hq_core2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1_acc" value="802.1Q Trunk" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=2;fontSize=10;fontColor=#1B5E20;" edge="1" parent="hq_container" source="hq_core1" target="hq_acc1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2_acc" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=1.5;dashed=1;" edge="1" parent="hq_container" source="hq_core2" target="hq_acc1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1_srv" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=1.5;dashed=1;" edge="1" parent="hq_container" source="hq_core1" target="hq_srv_sw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2_srv" value="802.1Q Trunk" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=2;fontSize=10;fontColor=#1B5E20;" edge="1" parent="hq_container" source="hq_core2" target="hq_srv_sw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_srvsw_srv1" value="VLAN 50" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=2;fontSize=10;fontColor=#1B5E20;" edge="1" parent="hq_container" source="hq_srv_sw" target="hq_srv1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_acc_v10" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=1.5;" edge="1" parent="hq_container" source="hq_acc1" target="hq_v10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_acc_v20" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=1.5;" edge="1" parent="hq_container" source="hq_acc1" target="hq_v20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_acc_v30" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=1.5;" edge="1" parent="hq_container" source="hq_acc1" target="hq_v30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hr_fin_iso" value="X" style="endArrow=none;html=1;strokeColor=#C62828;strokeWidth=1.5;dashed=1;fontColor=#C62828;fontStyle=1;" edge="1" parent="hq_container" source="hq_v20" target="hq_v30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- LAHORE DR CONTAINER (Top Left) -->
+        <mxCell id="lhr_container" value="LAHORE — DISASTER RECOVERY (10.40.16.0/20)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#F8FAFC;strokeColor=#1E293B;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="220" width="340" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="dr_r1" value="DR-R1 (Cisco 2911)&#xa;DR WAN Gateway | Lo0: 10.40.240.4/32" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1976D2;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="lhr_container">
+          <mxGeometry x="55" y="42" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="dr_sw1" value="DR-SW1 (Cisco 2960)&#xa;DR Data Centre Switch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="lhr_container">
+          <mxGeometry x="65" y="118" width="210" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="dr_srv1" value="DR-SRV1 (Server-PT)&#xa;DR App / DB | VLAN 50: 10.40.20.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;fontSize=10;fontStyle=1;" vertex="1" parent="lhr_container">
+          <mxGeometry x="15" y="195" width="185" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="dr_mgmt" value="VLAN 80 Mgmt&#xa;10.40.23.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#616161;fontSize=10;fontStyle=1;" vertex="1" parent="lhr_container">
+          <mxGeometry x="215" y="195" width="110" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dr_r_sw" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=2;" edge="1" parent="lhr_container" source="dr_r1" target="dr_sw1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dr_sw_srv" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=2;" edge="1" parent="lhr_container" source="dr_sw1" target="dr_srv1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dr_sw_mgmt" style="endArrow=none;html=1;strokeColor=#616161;strokeWidth=1.5;" edge="1" parent="lhr_container" source="dr_sw1" target="dr_mgmt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- KARACHI BRANCH CONTAINER (Bottom Left) -->
+        <mxCell id="khi_container" value="KARACHI — BRANCH 1 (10.40.32.0/20)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#F8FAFC;strokeColor=#1E293B;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="530" width="340" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="khi_r1" value="KHI-R1 (Cisco 2911)&#xa;Branch WAN Router | Lo0: 10.40.240.5/32" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1976D2;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="khi_container">
+          <mxGeometry x="50" y="42" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="khi_sw1" value="KHI-SW1 (Cisco 2960)&#xa;Branch Access Switch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="khi_container">
+          <mxGeometry x="65" y="118" width="210" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="khi_lan" value="KHI-PC1 &amp; Branch VLANs&#xa;10.40.32.0/24 - 10.40.39.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=1.5;fontSize=10;fontStyle=1;" vertex="1" parent="khi_container">
+          <mxGeometry x="50" y="192" width="240" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_khi_r_sw" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=2;" edge="1" parent="khi_container" source="khi_r1" target="khi_sw1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_khi_sw_lan" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=2;" edge="1" parent="khi_container" source="khi_sw1" target="khi_lan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PESHAWAR BRANCH CONTAINER (Top Right) -->
+        <mxCell id="pew_container" value="PESHAWAR — BRANCH 2 (10.40.48.0/20)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#F8FAFC;strokeColor=#1E293B;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="220" width="340" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="pew_r1" value="PEW-R1 (Cisco 2911)&#xa;Branch WAN Router | Lo0: 10.40.240.6/32" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1976D2;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="pew_container">
+          <mxGeometry x="50" y="42" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="pew_sw1" value="PEW-SW1 (Cisco 2960)&#xa;Branch Access Switch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="pew_container">
+          <mxGeometry x="65" y="118" width="210" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="pew_lan" value="PEW-PC1 &amp; Branch VLANs&#xa;10.40.48.0/24 - 10.40.55.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=1.5;fontSize=10;fontStyle=1;" vertex="1" parent="pew_container">
+          <mxGeometry x="50" y="195" width="240" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pew_r_sw" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=2;" edge="1" parent="pew_container" source="pew_r1" target="pew_sw1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pew_sw_lan" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=2;" edge="1" parent="pew_container" source="pew_sw1" target="pew_lan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- RAWALPINDI BRANCH CONTAINER (Bottom Right) -->
+        <mxCell id="rwp_container" value="RAWALPINDI — BRANCH 3 (10.40.64.0/20)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;fillColor=#F8FAFC;strokeColor=#1E293B;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="530" width="340" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="rwp_r1" value="RWP-R1 (Cisco 2911)&#xa;Branch WAN Router | Lo0: 10.40.240.7/32" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1976D2;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="rwp_container">
+          <mxGeometry x="50" y="42" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="rwp_sw1" value="RWP-SW1 (Cisco 2960)&#xa;Branch Access Switch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="rwp_container">
+          <mxGeometry x="65" y="118" width="210" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="rwp_lan" value="RWP-PC1 &amp; Branch VLANs&#xa;10.40.64.0/24 - 10.40.71.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=1.5;fontSize=10;fontStyle=1;" vertex="1" parent="rwp_container">
+          <mxGeometry x="50" y="192" width="240" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rwp_r_sw" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=2;" edge="1" parent="rwp_container" source="rwp_r1" target="rwp_sw1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rwp_sw_lan" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=2;" edge="1" parent="rwp_container" source="rwp_sw1" target="rwp_lan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- WAN CONNECTIONS (Blue) -->
+        <mxCell id="wan_isp" value="ISP1: 172.20.0.16/30&#xa;ISP2: 172.20.0.20/30" style="endArrow=none;html=1;strokeColor=#1976D2;strokeWidth=2.5;fontSize=10;fontStyle=1;fontColor=#0D47A1;" edge="1" parent="1" source="isp_cloud" target="hq_r1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wan_lhr" value="WAN: 172.20.0.0/30" style="endArrow=none;html=1;strokeColor=#1976D2;strokeWidth=2.5;fontSize=10;fontStyle=1;fontColor=#0D47A1;" edge="1" parent="1" source="hq_r1" target="dr_r1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wan_khi" value="WAN: 172.20.0.4/30" style="endArrow=none;html=1;strokeColor=#1976D2;strokeWidth=2.5;fontSize=10;fontStyle=1;fontColor=#0D47A1;" edge="1" parent="1" source="hq_r1" target="khi_r1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="405" y="325" />
+              <mxPoint x="405" y="597" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wan_pew" value="WAN: 172.20.0.8/30" style="endArrow=none;html=1;strokeColor=#1976D2;strokeWidth=2.5;fontSize=10;fontStyle=1;fontColor=#0D47A1;" edge="1" parent="1" source="hq_r1" target="pew_r1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wan_rwp" value="WAN: 172.20.0.12/30" style="endArrow=none;html=1;strokeColor=#1976D2;strokeWidth=2.5;fontSize=10;fontStyle=1;fontColor=#0D47A1;" edge="1" parent="1" source="hq_r1" target="rwp_r1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1175" y="325" />
+              <mxPoint x="1175" y="597" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,46 @@
+Site,VLAN ID,Department,Network,Prefix,Gateway,First usable IP,Last usable IP,Broadcast,Purpose
+Islamabad (HQ),10,Management,10.40.0.0,/24,10.40.0.1,10.40.0.2,10.40.0.254,10.40.0.255,Headquarters: Executive & business management workstations
+Islamabad (HQ),20,HR,10.40.1.0,/24,10.40.1.1,10.40.1.2,10.40.1.254,10.40.1.255,Headquarters: Human Resources endpoints (ACL isolated from Finance)
+Islamabad (HQ),30,Finance,10.40.2.0,/24,10.40.2.1,10.40.2.2,10.40.2.254,10.40.2.255,Headquarters: Finance & accounting endpoints (ACL isolated from HR)
+Islamabad (HQ),40,IT,10.40.3.0,/24,10.40.3.1,10.40.3.2,10.40.3.254,10.40.3.255,Headquarters: IT Admin workstations (authorized to manage VLAN 80)
+Islamabad (HQ),50,Servers,10.40.4.0,/24,10.40.4.1,10.40.4.2,10.40.4.254,10.40.4.255,"Headquarters: Application, DNS, DHCP, and DR server farm"
+Islamabad (HQ),60,Voice,10.40.5.0,/24,10.40.5.1,10.40.5.2,10.40.5.254,10.40.5.255,Headquarters: VoIP phones & voice signaling (QoS DSCP EF priority)
+Islamabad (HQ),70,Guest Wi-Fi,10.40.6.0,/24,10.40.6.1,10.40.6.2,10.40.6.254,10.40.6.255,Headquarters: Internet-only guest wireless (blocked from internal RFC1918)
+Islamabad (HQ),80,Network Management,10.40.7.0,/24,10.40.7.1,10.40.7.2,10.40.7.254,10.40.7.255,Headquarters: Out-of-band / dedicated switch & router management
+Islamabad (HQ),999,Unused / Native VLAN,N/A,N/A,No IP,N/A,N/A,N/A,Headquarters: 802.1Q trunk native & unused access ports (no IP)
+Lahore (DR),10,Management,10.40.16.0,/24,10.40.16.1,10.40.16.2,10.40.16.254,10.40.16.255,Disaster Recovery Centre: Executive & business management workstations
+Lahore (DR),20,HR,10.40.17.0,/24,10.40.17.1,10.40.17.2,10.40.17.254,10.40.17.255,Disaster Recovery Centre: Human Resources endpoints (ACL isolated from Finance)
+Lahore (DR),30,Finance,10.40.18.0,/24,10.40.18.1,10.40.18.2,10.40.18.254,10.40.18.255,Disaster Recovery Centre: Finance & accounting endpoints (ACL isolated from HR)
+Lahore (DR),40,IT,10.40.19.0,/24,10.40.19.1,10.40.19.2,10.40.19.254,10.40.19.255,Disaster Recovery Centre: IT Admin workstations (authorized to manage VLAN 80)
+Lahore (DR),50,Servers,10.40.20.0,/24,10.40.20.1,10.40.20.2,10.40.20.254,10.40.20.255,"Disaster Recovery Centre: Application, DNS, DHCP, and DR server farm"
+Lahore (DR),60,Voice,10.40.21.0,/24,10.40.21.1,10.40.21.2,10.40.21.254,10.40.21.255,Disaster Recovery Centre: VoIP phones & voice signaling (QoS DSCP EF priority)
+Lahore (DR),70,Guest Wi-Fi,10.40.22.0,/24,10.40.22.1,10.40.22.2,10.40.22.254,10.40.22.255,Disaster Recovery Centre: Internet-only guest wireless (blocked from internal RFC1918)
+Lahore (DR),80,Network Management,10.40.23.0,/24,10.40.23.1,10.40.23.2,10.40.23.254,10.40.23.255,Disaster Recovery Centre: Out-of-band / dedicated switch & router management
+Lahore (DR),999,Unused / Native VLAN,N/A,N/A,No IP,N/A,N/A,N/A,Disaster Recovery Centre: 802.1Q trunk native & unused access ports (no IP)
+Karachi,10,Management,10.40.32.0,/24,10.40.32.1,10.40.32.2,10.40.32.254,10.40.32.255,Branch Office 1: Executive & business management workstations
+Karachi,20,HR,10.40.33.0,/24,10.40.33.1,10.40.33.2,10.40.33.254,10.40.33.255,Branch Office 1: Human Resources endpoints (ACL isolated from Finance)
+Karachi,30,Finance,10.40.34.0,/24,10.40.34.1,10.40.34.2,10.40.34.254,10.40.34.255,Branch Office 1: Finance & accounting endpoints (ACL isolated from HR)
+Karachi,40,IT,10.40.35.0,/24,10.40.35.1,10.40.35.2,10.40.35.254,10.40.35.255,Branch Office 1: IT Admin workstations (authorized to manage VLAN 80)
+Karachi,50,Servers,10.40.36.0,/24,10.40.36.1,10.40.36.2,10.40.36.254,10.40.36.255,"Branch Office 1: Application, DNS, DHCP, and DR server farm"
+Karachi,60,Voice,10.40.37.0,/24,10.40.37.1,10.40.37.2,10.40.37.254,10.40.37.255,Branch Office 1: VoIP phones & voice signaling (QoS DSCP EF priority)
+Karachi,70,Guest Wi-Fi,10.40.38.0,/24,10.40.38.1,10.40.38.2,10.40.38.254,10.40.38.255,Branch Office 1: Internet-only guest wireless (blocked from internal RFC1918)
+Karachi,80,Network Management,10.40.39.0,/24,10.40.39.1,10.40.39.2,10.40.39.254,10.40.39.255,Branch Office 1: Out-of-band / dedicated switch & router management
+Karachi,999,Unused / Native VLAN,N/A,N/A,No IP,N/A,N/A,N/A,Branch Office 1: 802.1Q trunk native & unused access ports (no IP)
+Peshawar,10,Management,10.40.48.0,/24,10.40.48.1,10.40.48.2,10.40.48.254,10.40.48.255,Branch Office 2: Executive & business management workstations
+Peshawar,20,HR,10.40.49.0,/24,10.40.49.1,10.40.49.2,10.40.49.254,10.40.49.255,Branch Office 2: Human Resources endpoints (ACL isolated from Finance)
+Peshawar,30,Finance,10.40.50.0,/24,10.40.50.1,10.40.50.2,10.40.50.254,10.40.50.255,Branch Office 2: Finance & accounting endpoints (ACL isolated from HR)
+Peshawar,40,IT,10.40.51.0,/24,10.40.51.1,10.40.51.2,10.40.51.254,10.40.51.255,Branch Office 2: IT Admin workstations (authorized to manage VLAN 80)
+Peshawar,50,Servers,10.40.52.0,/24,10.40.52.1,10.40.52.2,10.40.52.254,10.40.52.255,"Branch Office 2: Application, DNS, DHCP, and DR server farm"
+Peshawar,60,Voice,10.40.53.0,/24,10.40.53.1,10.40.53.2,10.40.53.254,10.40.53.255,Branch Office 2: VoIP phones & voice signaling (QoS DSCP EF priority)
+Peshawar,70,Guest Wi-Fi,10.40.54.0,/24,10.40.54.1,10.40.54.2,10.40.54.254,10.40.54.255,Branch Office 2: Internet-only guest wireless (blocked from internal RFC1918)
+Peshawar,80,Network Management,10.40.55.0,/24,10.40.55.1,10.40.55.2,10.40.55.254,10.40.55.255,Branch Office 2: Out-of-band / dedicated switch & router management
+Peshawar,999,Unused / Native VLAN,N/A,N/A,No IP,N/A,N/A,N/A,Branch Office 2: 802.1Q trunk native & unused access ports (no IP)
+Rawalpindi,10,Management,10.40.64.0,/24,10.40.64.1,10.40.64.2,10.40.64.254,10.40.64.255,Branch Office 3: Executive & business management workstations
+Rawalpindi,20,HR,10.40.65.0,/24,10.40.65.1,10.40.65.2,10.40.65.254,10.40.65.255,Branch Office 3: Human Resources endpoints (ACL isolated from Finance)
+Rawalpindi,30,Finance,10.40.66.0,/24,10.40.66.1,10.40.66.2,10.40.66.254,10.40.66.255,Branch Office 3: Finance & accounting endpoints (ACL isolated from HR)
+Rawalpindi,40,IT,10.40.67.0,/24,10.40.67.1,10.40.67.2,10.40.67.254,10.40.67.255,Branch Office 3: IT Admin workstations (authorized to manage VLAN 80)
+Rawalpindi,50,Servers,10.40.68.0,/24,10.40.68.1,10.40.68.2,10.40.68.254,10.40.68.255,"Branch Office 3: Application, DNS, DHCP, and DR server farm"
+Rawalpindi,60,Voice,10.40.69.0,/24,10.40.69.1,10.40.69.2,10.40.69.254,10.40.69.255,Branch Office 3: VoIP phones & voice signaling (QoS DSCP EF priority)
+Rawalpindi,70,Guest Wi-Fi,10.40.70.0,/24,10.40.70.1,10.40.70.2,10.40.70.254,10.40.70.255,Branch Office 3: Internet-only guest wireless (blocked from internal RFC1918)
+Rawalpindi,80,Network Management,10.40.71.0,/24,10.40.71.1,10.40.71.2,10.40.71.254,10.40.71.255,Branch Office 3: Out-of-band / dedicated switch & router management
+Rawalpindi,999,Unused / Native VLAN,N/A,N/A,No IP,N/A,N/A,N/A,Branch Office 3: 802.1Q trunk native & unused access ports (no IP)
