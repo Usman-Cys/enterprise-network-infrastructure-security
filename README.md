@@ -39,17 +39,3 @@ enterprise-network-infrastructure-security/
 ├── packet-captures/
 └── reports/
 ```
-
----
-
-## Execution Roadmap (7-Day Plan)
-
-| Day | Phase | Key Deliverables | Status |
-| --- | --- | --- | --- |
-| **Day 1** | Environment & Architecture | Repo init, `HLD.md`, Packet Tracer & Wireshark setup | In Progress |
-| **Day 2** | Network Design | Logical topology (`.drawio`), IP plan (`.xlsx`), device inventory, LLD | In Progress |
-| **Day 3** | Switching Infrastructure | VLANs, access ports, trunks, inter-switch links | Planned |
-| **Day 4** | Routing | Inter-VLAN routing, OSPF, WAN reachability | Planned |
-| **Day 5** | Security & Services | ACLs, DHCP/DNS, NAT, departmental isolation | Planned |
-| **Day 6** | Advanced Networking | Dual-ISP BGP, IPsec VPN, gateway redundancy (HSRP/VRRP), failover tests | Planned |
-| **Day 7** | Validation & Portfolio | Verification evidence, Wireshark captures, final docs | Planned |
